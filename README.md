@@ -30,6 +30,9 @@ Execução do container:
 docker run -p 80:80 olezelelabs-web
 ```
 
+No Compose de produção, a porta do host é configurável pela variável `WEB_PORT`
+(padrão `8081`). Defina uma porta livre no ambiente do Dokploy se necessário.
+
 ## Estrutura
 
 ```text
