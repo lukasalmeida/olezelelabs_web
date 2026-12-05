@@ -4,11 +4,12 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Olezele Labs - front-end estático (React + Vite). Backend a ser implementado em repositório separado.",
-  "scripts": {
+"scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
+    "test:watch": "vitest",
     "preview": "vite preview"
   },
   "dependencies": {
