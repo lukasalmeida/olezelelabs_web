@@ -6,7 +6,7 @@ Este repositório contém apenas o front. O backend será implementado em um rep
 
 ## Status
 
-Versão estática inicial, sem estilo. A estilização será aplicada no próximo passo com base no `design.md`.
+Landing page "Em breve" com identidade visual baseada no design system Aura Kinetic, gerado no Stitch.
 
 ## Scripts
 
@@ -14,6 +14,7 @@ Versão estática inicial, sem estilo. A estilização será aplicada no próxim
 - `npm run build` - gera a build de produção em `dist/`
 - `npm run preview` - preview da build de produção
 - `npm run lint` - executa o linter
+- `npm run test` - executa os testes
 
 ## Docker
 
@@ -41,11 +42,17 @@ docker run -p 80:80 olezelelabs-web
 ├── vite.config.ts
 ├── .gitignore
 ├── .oxlintrc.json
+├── vitest.config.ts
+├── public
+│   └── favicon.svg
 └── src
     ├── main.tsx
     ├── App.tsx
+    ├── App.test.tsx
     ├── index.css
-    └── App.css
+    ├── App.css
+    └── test
+        └── setup.ts
 ```
 
 ## Licença
