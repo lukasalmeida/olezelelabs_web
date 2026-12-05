@@ -10,6 +10,8 @@ jobs:
   lint-and-test:
     runs-on: ubuntu-latest
     steps:
+      - name: Configure Git protocol
+        run: git config --global protocol.version 1
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
