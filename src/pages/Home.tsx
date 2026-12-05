@@ -98,7 +98,7 @@ export function Home() {
             <h1 className="text-display-lg-mobile font-display-lg leading-tight md:text-display-lg">
               Transformamos ideias em <span className="gradient-text">soluções digitais</span>
             </h1>
-            <p className="mx-auto max-w-2xl text-body-lg font-body-lg text-on-surface-variant lg:mx-0">
+            <p className="mx-auto max-w-2xl text-body-lg font-body-lg tracking-normal text-on-surface-variant lg:mx-0">
               Desenvolvemos sistemas, aplicativos, sites e automações que ajudam empresas a crescer,
               automatizar processos e aumentar resultados.
             </p>
@@ -139,7 +139,7 @@ export function Home() {
         <div className="mx-auto max-w-container-max">
           <div className="mb-16 text-center">
             <h2 className="mb-4 text-headline-md font-headline-md">Soluções para o Futuro</h2>
-            <p className="mx-auto max-w-[36rem] text-body-md text-on-surface-variant">
+            <p className="mx-auto max-w-2xl text-body-md tracking-normal text-on-surface-variant">
               Nossa expertise técnica para impulsionar a transformação digital da sua empresa através
               de tecnologias escaláveis.
             </p>
@@ -211,7 +211,7 @@ export function Home() {
           <div className="grid grid-cols-1 gap-xl lg:grid-cols-2">
             <div className="space-y-md">
               <h2 className="text-headline-md font-headline-md">Nascidos para Criar o Futuro</h2>
-              <p className="text-body-lg">
+              <p className="text-body-lg tracking-normal">
                 A <strong>Olezele Labs</strong> surgiu da paixão por transformar problemas complexos em
                 ferramentas simples e elegantes. Somos um laboratório de engenharia focado em resultados
                 tangíveis.
@@ -311,7 +311,7 @@ export function Home() {
             <h2 className="text-display-lg-mobile font-display-lg text-surface-bright md:text-display-lg">
               Pronto para transformar sua ideia em realidade?
             </h2>
-            <p className="mx-auto max-w-2xl text-body-lg text-surface-variant">
+            <p className="mx-auto max-w-2xl text-body-lg tracking-normal text-surface-variant">
               Vamos conversar sobre seu projeto e descobrir como a tecnologia pode acelerar seu
               crescimento.
             </p>
@@ -329,7 +329,7 @@ export function Home() {
         <div className="mx-auto grid max-w-container-max grid-cols-1 gap-xl lg:grid-cols-2">
           <div className="space-y-md">
             <h2 className="text-headline-md font-headline-md">Fale Conosco</h2>
-            <p className="text-body-lg text-on-surface-variant">
+            <p className="text-body-lg tracking-normal text-on-surface-variant">
               Estamos ansiosos para ouvir sobre seu próximo grande desafio técnico.
             </p>
             <div className="space-y-6 pt-4">
