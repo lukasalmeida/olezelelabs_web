@@ -6,7 +6,17 @@ Este repositório contém apenas o front. O backend será implementado em um rep
 
 ## Status
 
-Landing page "Em breve" com identidade visual baseada no design system Aura Kinetic, gerado no Stitch.
+Site institucional completo com identidade visual baseada no design system Aura Kinetic, gerado no Stitch.
+Implementa as páginas Home, Portfólio, Detalhes do Projeto e Solicitar Orçamento, com navegação via React Router.
+
+## Rotas
+
+- `/` - Home
+- `/portfolio` - Portfólio
+- `/portfolio/:slug` - Detalhes do projeto
+- `/orcamento` - Formulário de orçamento
+
+O build do Nginx usa `try_files` para redirecionar rotas do SPA para `index.html`.
 
 ## Scripts
 
@@ -38,22 +48,36 @@ No Compose de produção, a porta do host é configurável pela variável `WEB_P
 ```text
 .
 ├── Dockerfile
+├── nginx.conf
 ├── README.md
 ├── index.html
 ├── package.json
 ├── tsconfig.json
 ├── vite.config.ts
+├── vitest.config.ts
 ├── .gitignore
 ├── .oxlintrc.json
-├── vitest.config.ts
 ├── public
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── images
 └── src
     ├── main.tsx
     ├── App.tsx
     ├── App.test.tsx
     ├── index.css
-    ├── App.css
+    ├── components
+    │   ├── Footer.tsx
+    │   ├── Header.tsx
+    │   ├── Icon.tsx
+    │   └── Layout.tsx
+    ├── data
+    │   └── projects.ts
+    ├── pages
+    │   ├── Home.tsx
+    │   ├── NotFound.tsx
+    │   ├── Portfolio.tsx
+    │   ├── ProjectDetails.tsx
+    │   └── Quote.tsx
     └── test
         └── setup.ts
 ```
