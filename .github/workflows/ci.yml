@@ -13,6 +13,7 @@ jobs:
       - name: Checkout repository
         run: |
           git config --global protocol.version 1
+          git config --global init.objectFormat sha1
           git config --global --add safe.directory "$(pwd)"
           git init
           git remote add origin https://github.com/${{ github.repository }}.git
