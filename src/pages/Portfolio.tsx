@@ -76,7 +76,7 @@ export function Portfolio() {
           <h2 className="mb-sm text-display-lg-mobile font-display-lg md:text-display-lg">
             Pronto para o Próximo Nível?
           </h2>
-          <p className="mx-auto mb-lg max-w-xl text-body-lg font-body-lg text-surface-variant">
+          <p className="mx-auto mb-lg max-w-[36rem] text-body-lg font-body-lg text-surface-variant">
             Temos a expertise técnica para transformar sua visão em realidade. Vamos construir o futuro
             do seu negócio hoje.
           </p>

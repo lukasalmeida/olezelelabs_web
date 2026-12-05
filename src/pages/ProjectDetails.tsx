@@ -36,7 +36,7 @@ export function ProjectDetails() {
             <h1 className="mb-sm text-display-lg-mobile font-display-lg leading-tight text-on-surface md:text-display-lg">
               {project.name}
             </h1>
-            <p className="mb-md max-w-xl text-body-lg font-body-lg text-on-surface-variant">
+            <p className="mb-md max-w-[36rem] text-body-lg font-body-lg text-on-surface-variant">
               {project.summary}
             </p>
           </div>

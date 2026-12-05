@@ -139,7 +139,7 @@ export function Home() {
         <div className="mx-auto max-w-container-max">
           <div className="mb-16 text-center">
             <h2 className="mb-4 text-headline-md font-headline-md">Soluções para o Futuro</h2>
-            <p className="mx-auto max-w-xl text-body-md text-on-surface-variant">
+            <p className="mx-auto max-w-[36rem] text-body-md text-on-surface-variant">
               Nossa expertise técnica para impulsionar a transformação digital da sua empresa através
               de tecnologias escaláveis.
             </p>
