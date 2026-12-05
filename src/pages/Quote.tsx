@@ -71,7 +71,7 @@ export function Quote() {
         <h1 className="mb-sm text-display-lg-mobile font-display-lg text-on-surface md:text-display-lg">
           Solicitar Orçamento
         </h1>
-        <p className="mx-auto max-w-2xl text-body-lg font-body-lg text-on-surface-variant">
+        <p className="mx-auto max-w-2xl text-body-lg font-body-lg tracking-normal text-on-surface-variant">
           Transforme suas ideias em realidade digital de alta performance. Preencha os detalhes abaixo e
           nossa equipe de engenharia entrará em contato com uma proposta personalizada.
         </p>
