@@ -12,8 +12,11 @@ jobs:
     steps:
       - name: Checkout repository
         run: |
-          git config --global protocol.version 1
-          git clone --depth=1 --branch=${{ github.ref_name }} https://github.com/${{ github.repository }}.git .
+          BRANCH="${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}"
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 origin "refs/heads/${BRANCH}"
+          git checkout --detach FETCH_HEAD
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
