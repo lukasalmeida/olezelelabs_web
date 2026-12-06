@@ -12,7 +12,7 @@ export function ProjectDetails() {
         <h1 className="mb-sm text-display-lg-mobile font-display-lg md:text-display-lg">
           Projeto não encontrado
         </h1>
-        <p className="mb-lg text-body-lg text-on-surface-variant">
+        <p className="mb-lg text-body-lg tracking-normal text-on-surface-variant">
           O case que você procura não está disponível no momento.
         </p>
         <Link
@@ -36,7 +36,7 @@ export function ProjectDetails() {
             <h1 className="mb-sm text-display-lg-mobile font-display-lg leading-tight text-on-surface md:text-display-lg">
               {project.name}
             </h1>
-            <p className="mb-md max-w-xl text-body-lg font-body-lg text-on-surface-variant">
+            <p className="mb-md max-w-2xl text-body-lg font-body-lg tracking-normal text-on-surface-variant">
               {project.summary}
             </p>
           </div>
@@ -185,7 +185,7 @@ export function ProjectDetails() {
           <h2 className="mb-md text-display-lg-mobile font-display-lg text-on-surface md:text-display-lg">
             Pronto para o Próximo Nível?
           </h2>
-          <p className="mx-auto mb-lg max-w-2xl text-body-lg font-body-lg text-on-surface-variant">
+          <p className="mx-auto mb-lg max-w-2xl text-body-lg font-body-lg tracking-normal text-on-surface-variant">
             Se você busca excelência técnica e design premium para seu próximo produto digital, a
             Olezele Labs é sua parceira estratégica ideal.
           </p>

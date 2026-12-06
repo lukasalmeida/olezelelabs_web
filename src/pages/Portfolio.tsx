@@ -13,7 +13,7 @@ export function Portfolio() {
         <h1 className="mb-sm text-display-lg-mobile font-display-lg text-on-surface md:text-display-lg">
           Nosso Portfólio
         </h1>
-        <p className="mx-auto max-w-2xl text-body-lg font-body-lg text-on-surface-variant">
+        <p className="mx-auto max-w-2xl text-body-lg font-body-lg tracking-normal text-on-surface-variant">
           Transformamos desafios complexos em soluções digitais elegantes. Explore nossos projetos mais
           recentes de engenharia de software e design de produtos.
         </p>
@@ -76,7 +76,7 @@ export function Portfolio() {
           <h2 className="mb-sm text-display-lg-mobile font-display-lg md:text-display-lg">
             Pronto para o Próximo Nível?
           </h2>
-          <p className="mx-auto mb-lg max-w-xl text-body-lg font-body-lg text-surface-variant">
+          <p className="mx-auto mb-lg max-w-2xl text-body-lg font-body-lg tracking-normal text-surface-variant">
             Temos a expertise técnica para transformar sua visão em realidade. Vamos construir o futuro
             do seu negócio hoje.
           </p>
