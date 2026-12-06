@@ -10,9 +10,9 @@ const navigation = [
 ]
 
 const social = [
-  { label: 'Site', icon: 'public' },
-  { label: 'E-mail', icon: 'alternate_email' },
-  { label: 'GitHub', icon: 'terminal' },
+  { label: 'Site', icon: 'public', href: 'https://olezele.com' },
+  { label: 'E-mail', icon: 'alternate_email', href: 'mailto:contato@olezele.com' },
+  { label: 'GitHub', icon: 'terminal', href: 'https://github.com/olezelelabs/' },
 ]
 
 const currentYear = new Date().getFullYear()
@@ -100,7 +100,7 @@ export function Footer() {
             {social.map((item) => (
               <a
                 key={item.label}
-                href="#"
+                href={item.href}
                 aria-label={item.label}
                 className="text-surface-variant transition-colors hover:text-primary-container"
               >
