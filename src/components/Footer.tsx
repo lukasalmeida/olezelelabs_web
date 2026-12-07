@@ -36,7 +36,15 @@ export function Footer() {
     <footer className="border-t border-outline-variant/10 bg-inverse-surface">
       <div className="mx-auto grid max-w-container-max grid-cols-1 gap-md px-8 py-xl md:grid-cols-4 lg:px-xl">
         <div className="space-y-4 md:col-span-1">
-          <Link to="/" className="text-headline-sm font-headline-sm font-bold text-surface-bright">
+          <Link
+            to="/"
+            className="flex items-center gap-2 text-headline-sm font-headline-sm font-bold text-surface-bright"
+          >
+            <img
+              className="h-8 w-8"
+              alt="Olezele Labs"
+              src="/images/olezele-logo.png"
+            />
             Olezele Labs
           </Link>
           <p className="text-body-md text-surface-variant">
