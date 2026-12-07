@@ -31,30 +31,19 @@ const mockProjects = [
   },
 ]
 
-vi.stubGlobal('fetch', vi.fn(async (url: string) => {
-  if (url.includes('/api/projects') && !url.includes('/projects/')) {
-    return {
-      ok: true,
-      json: async () => mockProjects,
-    }
-  }
-  if (url.includes('/api/projects/nextlevel-commerce')) {
-    return {
-      ok: true,
-      json: async () => mockProjects[0],
-    }
-  }
-  if (url.includes('/api/quotes')) {
-    return {
-      ok: true,
-      json: async () => ({
+vi.mock('../services/api', () => ({
+  api: {
+    projects: {
+      getAll: vi.fn().mockResolvedValue(mockProjects),
+      getBySlug: vi.fn().mockImplementation((slug: string) => 
+        Promise.resolve(mockProjects.find(p => p.slug === slug) || mockProjects[0])
+      ),
+    },
+    quotes: {
+      create: vi.fn().mockResolvedValue({
         message: 'Solicitação de orçamento recebida com sucesso!',
         quote: { id: '1', createdAt: '2024-01-01T00:00:00.000Z' },
       }),
-    }
-  }
-  return {
-    ok: false,
-    json: async () => ({ error: 'Not found' }),
-  }
+    },
+  },
 }))
