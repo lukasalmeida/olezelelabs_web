@@ -341,7 +341,7 @@ export function Home() {
                   <p className="text-label-sm font-bold tracking-wide text-on-surface-variant uppercase">
                     WhatsApp
                   </p>
-                  <p className="text-body-md font-bold text-on-surface">+55 (11) 99999-9999</p>
+                  <p className="text-body-md font-bold text-on-surface">+55 (11) 97276-4746</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
@@ -352,7 +352,7 @@ export function Home() {
                   <p className="text-label-sm font-bold tracking-wide text-on-surface-variant uppercase">
                     E-mail
                   </p>
-                  <p className="text-body-md font-bold text-on-surface">contato@olezele.com</p>
+                  <p className="text-body-md font-bold text-on-surface">contato@olezelelabs.com.br</p>
                 </div>
               </div>
             </div>

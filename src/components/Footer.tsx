@@ -11,7 +11,7 @@ const navigation = [
 
 const social = [
   { label: 'Site', icon: 'public', href: 'https://olezele.com' },
-  { label: 'E-mail', icon: 'alternate_email', href: 'mailto:contato@olezele.com' },
+  { label: 'E-mail', icon: 'alternate_email', href: 'mailto:contato@olezelelabs.com.br' },
   { label: 'GitHub', icon: 'terminal', href: 'https://github.com/olezelelabs/' },
 ]
 
