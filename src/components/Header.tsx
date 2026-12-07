@@ -19,7 +19,15 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-outline-variant/30 bg-surface/80 backdrop-blur-md">
       <nav className="mx-auto flex w-full max-w-container-max items-center justify-between px-8 py-4 lg:px-xl">
-        <Link to="/" className="text-headline-sm font-headline-sm font-bold text-on-surface">
+        <Link
+          to="/"
+          className="flex items-center gap-2 text-headline-sm font-headline-sm font-bold text-on-surface"
+        >
+          <img
+            className="h-8 w-8"
+            alt="Olezele Labs"
+            src="/images/olezele-logo.png"
+          />
           Olezele Labs
         </Link>
         <div className="hidden items-center gap-md md:flex">
