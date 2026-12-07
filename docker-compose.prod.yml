@@ -1,8 +1,22 @@
+# docker-compose.prod.yml - Frontend standalone (Production)
+# Use this when deploying web separately from API
+# Requires: API running at http://api:3000 (or external URL)
+
 services:
   web:
     build:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "${WEB_PORT:-8081}:80"
+      - "81:80"
+    environment:
+      # Use relative /api when API is on same domain (nginx proxy)
+      # Use absolute URL when API is on different domain
+      VITE_API_URL: /api
     restart: unless-stopped
+
+# Network to connect with API container (if on same host)
+# networks:
+#   default:
+#     external: true
+#     name: olezelelabs-network

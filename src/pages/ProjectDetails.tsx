@@ -1,19 +1,50 @@
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Icon } from '../components/Icon'
-import { getProjectBySlug } from '../data/projects'
+import { api, type Project } from '../services/api'
 
 export function ProjectDetails() {
   const { slug } = useParams()
-  const project = getProjectBySlug(slug)
+  const [project, setProject] = useState<Project | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
-  if (!project) {
+  useEffect(() => {
+    if (!slug) return
+
+    async function fetchProject() {
+      try {
+        const data = await api.projects.getBySlug(slug as string)
+        setProject(data)
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Failed to fetch project')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchProject()
+  }, [slug])
+
+  if (loading) {
+    return (
+      <section className="mx-auto flex max-w-container-max flex-col items-center px-8 py-xl text-center">
+        <div className="flex justify-center items-center py-xl">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent" />
+          <span className="sr-only">Carregando projeto...</span>
+        </div>
+      </section>
+    )
+  }
+
+  if (error || !project) {
     return (
       <section className="mx-auto flex max-w-container-max flex-col items-center px-8 py-xl text-center">
         <h1 className="mb-sm text-display-lg-mobile font-display-lg md:text-display-lg">
           Projeto não encontrado
         </h1>
         <p className="mb-lg text-body-lg tracking-normal text-on-surface-variant">
-          O case que você procura não está disponível no momento.
+          {error || 'O case que você procura não está disponível no momento.'}
         </p>
         <Link
           to="/portfolio"

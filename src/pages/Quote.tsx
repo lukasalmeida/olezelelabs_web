@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Icon } from '../components/Icon'
+import { api, type QuoteData } from '../services/api'
 
 const projectTypes = [
   { value: 'sistema-web', label: 'Desenvolvimento de Sistema Web', icon: 'web' },
@@ -59,10 +60,69 @@ const sectionHeadingClass = 'mb-md flex items-center gap-xs text-headline-sm fon
 
 export function Quote() {
   const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [formData, setFormData] = useState<QuoteData>({
+    name: '',
+    company: '',
+    email: '',
+    whatsapp: '',
+    role: '',
+    projectType: '',
+    projectName: '',
+    need: '',
+    features: [],
+    status: '',
+    budget: 'Prefiro conversar primeiro',
+    start: 'Imediatamente',
+    deadline: 'Urgente',
+    referral: 'Google',
+    notes: '',
+    attachment: '',
+  })
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleChange(name: string, value: string | string[]) {
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
+
+  function handleFeatureChange(feature: string, checked: boolean) {
+    setFormData((prev) => ({
+      ...prev,
+      features: checked ? [...prev.features, feature] : prev.features.filter((f) => f !== feature),
+    }))
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setSubmitted(true)
+    setLoading(true)
+    setError(null)
+
+    try {
+      await api.quotes.create(formData)
+      setSubmitted(true)
+      setFormData({
+        name: '',
+        company: '',
+        email: '',
+        whatsapp: '',
+        role: '',
+        projectType: '',
+        projectName: '',
+        need: '',
+        features: [],
+        status: '',
+        budget: 'Prefiro conversar primeiro',
+        start: 'Imediatamente',
+        deadline: 'Urgente',
+        referral: 'Google',
+        notes: '',
+        attachment: '',
+      })
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao enviar solicitação')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -90,6 +150,16 @@ export function Quote() {
           </div>
         )}
 
+        {error && (
+          <div
+            role="alert"
+            className="flex items-center gap-xs rounded-xl border border-error/30 bg-error-container/40 p-md text-on-error-container"
+          >
+            <Icon name="error" className="text-error" filled />
+            <p className="text-body-md">{error}</p>
+          </div>
+        )}
+
         <section className={sectionClass}>
           <div className={sectionHeadingClass}>
             <Icon name="person" className="text-primary" filled />
@@ -107,6 +177,8 @@ export function Quote() {
                 required
                 type="text"
                 name="name"
+                value={formData.name}
+                onChange={(e) => handleChange('name', e.target.value)}
               />
             </div>
             <div className="space-y-base">
@@ -119,6 +191,8 @@ export function Quote() {
                 placeholder="Nome da sua organização"
                 type="text"
                 name="company"
+                value={formData.company}
+                onChange={(e) => handleChange('company', e.target.value)}
               />
             </div>
             <div className="space-y-base">
@@ -132,6 +206,8 @@ export function Quote() {
                 required
                 type="email"
                 name="email"
+                value={formData.email}
+                onChange={(e) => handleChange('email', e.target.value)}
               />
             </div>
             <div className="space-y-base">
@@ -145,6 +221,8 @@ export function Quote() {
                 required
                 type="tel"
                 name="whatsapp"
+                value={formData.whatsapp}
+                onChange={(e) => handleChange('whatsapp', e.target.value)}
               />
             </div>
             <div className="space-y-base md:col-span-2">
@@ -157,6 +235,8 @@ export function Quote() {
                 placeholder="Ex: Fundador, Gerente de TI, Diretor de Marketing"
                 type="text"
                 name="role"
+                value={formData.role}
+                onChange={(e) => handleChange('role', e.target.value)}
               />
             </div>
           </div>
@@ -170,7 +250,14 @@ export function Quote() {
           <div className="grid grid-cols-2 gap-sm md:grid-cols-3">
             {projectTypes.map((type) => (
               <label key={type.value} className="group relative block cursor-pointer">
-                <input className="peer hidden" type="radio" name="projectType" value={type.value} />
+                <input
+                  className="peer hidden"
+                  type="radio"
+                  name="projectType"
+                  value={type.value}
+                  checked={formData.projectType === type.value}
+                  onChange={() => handleChange('projectType', type.value)}
+                />
                 <div className="rounded-lg border-2 border-transparent bg-surface-container-lowest p-sm text-center transition-all peer-checked:border-primary peer-checked:bg-primary-container/5 hover:bg-surface-container-high">
                   <Icon name={type.icon} className="mb-xs block text-primary-container" filled />
                   <span className="text-label-md font-medium">{type.label}</span>
@@ -196,6 +283,8 @@ export function Quote() {
                 placeholder="Como chama seu projeto?"
                 type="text"
                 name="projectName"
+                value={formData.projectName}
+                onChange={(e) => handleChange('projectName', e.target.value)}
               />
             </div>
             <div className="space-y-base">
@@ -209,6 +298,8 @@ export function Quote() {
                 required
                 rows={5}
                 name="need"
+                value={formData.need}
+                onChange={(e) => handleChange('need', e.target.value)}
               />
             </div>
           </div>
@@ -227,6 +318,8 @@ export function Quote() {
                   type="checkbox"
                   name="features"
                   value={feature}
+                  checked={formData.features.includes(feature)}
+                  onChange={(e) => handleFeatureChange(feature, e.target.checked)}
                 />
                 <span className="text-body-md text-on-surface-variant transition-colors group-hover:text-on-surface">
                   {feature}
@@ -249,6 +342,8 @@ export function Quote() {
                   type="radio"
                   name="status"
                   value={status}
+                  checked={formData.status === status}
+                  onChange={() => handleChange('status', status)}
                 />
                 <span className="text-body-md text-on-surface-variant transition-colors group-hover:text-on-surface">
                   {status}
@@ -272,6 +367,8 @@ export function Quote() {
               className={inputClass}
               defaultValue="Prefiro conversar primeiro"
               name="budget"
+              value={formData.budget}
+              onChange={(e) => handleChange('budget', e.target.value)}
             >
               {budgetOptions.map((option) => (
                 <option key={option}>{option}</option>
@@ -288,7 +385,14 @@ export function Quote() {
                 <label className={labelClass} htmlFor="quote-start">
                   Quando deseja iniciar o projeto?
                 </label>
-                <select id="quote-start" className={inputClass} defaultValue="Imediatamente" name="start">
+                <select
+                  id="quote-start"
+                  className={inputClass}
+                  defaultValue="Imediatamente"
+                  name="start"
+                  value={formData.start}
+                  onChange={(e) => handleChange('start', e.target.value)}
+                >
                   {startOptions.map((option) => (
                     <option key={option}>{option}</option>
                   ))}
@@ -298,7 +402,14 @@ export function Quote() {
                 <label className={labelClass} htmlFor="quote-deadline">
                   Prazo esperado para entrega
                 </label>
-                <select id="quote-deadline" className={inputClass} defaultValue="Urgente" name="deadline">
+                <select
+                  id="quote-deadline"
+                  className={inputClass}
+                  defaultValue="Urgente"
+                  name="deadline"
+                  value={formData.deadline}
+                  onChange={(e) => handleChange('deadline', e.target.value)}
+                >
                   {deadlineOptions.map((option) => (
                     <option key={option}>{option}</option>
                   ))}
@@ -338,7 +449,14 @@ export function Quote() {
           <label className="sr-only" htmlFor="quote-referral">
             Como conheceu a Olezele Labs?
           </label>
-          <select id="quote-referral" className={inputClass} defaultValue="Google" name="referral">
+          <select
+            id="quote-referral"
+            className={inputClass}
+            defaultValue="Google"
+            name="referral"
+            value={formData.referral}
+            onChange={(e) => handleChange('referral', e.target.value)}
+          >
             {referralOptions.map((option) => (
               <option key={option}>{option}</option>
             ))}
@@ -359,15 +477,18 @@ export function Quote() {
             placeholder="Existe alguma informação importante que devemos saber antes de elaborar a proposta?"
             rows={3}
             name="notes"
+            value={formData.notes}
+            onChange={(e) => handleChange('notes', e.target.value)}
           />
         </section>
 
         <div className="py-lg">
           <button
-            className="flex w-full items-center justify-center gap-sm rounded-xl bg-primary-container py-md text-headline-sm font-headline-sm text-on-primary-container shadow-lg shadow-primary-container/20 transition-all hover:brightness-110 active:scale-[0.98]"
+            className="flex w-full items-center justify-center gap-sm rounded-xl bg-primary-container py-md text-headline-sm font-headline-sm text-on-primary-container shadow-lg shadow-primary-container/20 transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
             type="submit"
+            disabled={loading}
           >
-            <span>Solicitar Orçamento</span>
+            <span>{loading ? 'Enviando...' : 'Solicitar Orçamento'}</span>
             <Icon name="send" />
           </button>
           <p className="mt-md text-center text-label-sm text-on-surface-variant">

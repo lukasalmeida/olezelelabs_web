@@ -1,8 +1,52 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon'
-import { projects } from '../data/projects'
+import { api, type Project } from '../services/api'
 
 export function Portfolio() {
+  const [projects, setProjects] = useState<Project[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    async function fetchProjects() {
+      try {
+        const data = await api.projects.getAll()
+        setProjects(data)
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Failed to fetch projects')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchProjects()
+  }, [])
+
+  if (loading) {
+    return (
+      <section className="mx-auto max-w-container-max px-8 py-xl text-center">
+        <div className="flex justify-center items-center py-xl">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent" />
+          <span className="sr-only">Carregando projetos...</span>
+        </div>
+      </section>
+    )
+  }
+
+  if (error) {
+    return (
+      <section className="mx-auto flex max-w-container-max flex-col items-center px-8 py-xl text-center">
+        <h1 className="mb-sm text-display-lg-mobile font-display-lg md:text-display-lg">
+          Erro ao carregar projetos
+        </h1>
+        <p className="mb-lg text-body-lg tracking-normal text-on-surface-variant">
+          {error}
+        </p>
+      </section>
+    )
+  }
+
   return (
     <>
       <header className="mx-auto max-w-container-max px-8 py-xl text-center">
