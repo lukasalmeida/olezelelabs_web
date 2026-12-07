@@ -93,11 +93,11 @@ describe('App', () => {
     expect(screen.getByRole('link', { name: /nextlevel commerce/i })).toBeInTheDocument()
   })
 
-  it('renders the project details for a known case', () => {
+  it('renders the project details for a known case', async () => {
     renderAt('/portfolio/nextlevel-commerce')
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /nextlevel commerce/i }),
+      await screen.findByRole('heading', { level: 1, name: /nextlevel commerce/i }),
     ).toBeInTheDocument()
     expect(screen.getByText(/resultados impactantes/i)).toBeInTheDocument()
     expect(screen.getByText('+300%')).toBeInTheDocument()
