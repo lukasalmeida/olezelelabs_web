@@ -110,7 +110,7 @@ export function Home() {
             <div className="flex-1 space-y-md text-center lg:text-left">
               <div className="inline-flex items-center gap-2 rounded-full bg-primary-fixed px-4 py-1 text-label-sm font-label-sm text-on-primary-fixed">
                 <Icon name="bolt" className="text-sm" />
-                Inovação em Engenharia de Software
+                Inovação em Desenvolvimento de Software
               </div>
               <h1 className="text-display-lg-mobile font-display-lg leading-tight md:text-display-lg">
                 Transformamos ideias em <span className="gradient-text">soluções digitais</span>
@@ -183,7 +183,7 @@ export function Home() {
             <div className="w-full md:w-1/2">
               <img
                 className="aspect-square w-full rounded-3xl object-cover shadow-xl"
-                alt="Equipe de engenharia de software colaborando em um espaço moderno"
+                alt="Equipe de desenvolvimento de software colaborando em um espaço moderno"
                 src="/images/home-team.png"
               />
             </div>
