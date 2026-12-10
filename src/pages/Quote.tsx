@@ -92,10 +92,37 @@ export function Quote() {
     }))
   }
 
+  function handleAttachmentChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0] || null
+    setFormData((prev) => ({ ...prev, attachment: file?.name || '' }))
+  }
+
+  function validateForm(): string | null {
+    if (!formData.name.trim()) return 'Nome completo é obrigatório'
+    if (!formData.email.trim()) return 'E-mail corporativo é obrigatório'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) return 'E-mail inválido'
+    if (!formData.whatsapp.trim()) return 'WhatsApp é obrigatório'
+    if (!formData.projectType) return 'Tipo de projeto é obrigatório'
+    if (!formData.need.trim()) return 'Descrição da necessidade é obrigatória'
+    if (!formData.status) return 'Situação atual é obrigatória'
+    if (!formData.budget) return 'Orçamento estimado é obrigatório'
+    if (!formData.start) return 'Previsão de início é obrigatória'
+    if (!formData.deadline) return 'Prazo esperado é obrigatório'
+    if (!formData.referral) return 'Como conheceu a Olezele Labs é obrigatório'
+    return null
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setLoading(true)
     setError(null)
+
+    const validationError = validateForm()
+    if (validationError) {
+      setError(validationError)
+      return
+    }
+
+    setLoading(true)
 
     try {
       await api.quotes.create(formData)
@@ -425,7 +452,15 @@ export function Quote() {
             <h2>Anexar Documentos</h2>
           </div>
           <div className="group cursor-pointer rounded-xl border-2 border-dashed border-outline-variant/50 p-lg text-center transition-all hover:border-primary hover:bg-surface-container-high">
-            <input className="hidden" id="quote-file" type="file" name="attachment" />
+            <input
+              className="hidden"
+              id="quote-file"
+              type="file"
+              name="attachment"
+              accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"
+              onChange={handleAttachmentChange}
+              disabled={loading}
+            />
             <label className="cursor-pointer" htmlFor="quote-file">
               <Icon
                 name="cloud_upload"
@@ -438,6 +473,11 @@ export function Quote() {
                 Briefing, Protótipos, PDF, PNG, JPG (Máx. 10MB)
               </p>
             </label>
+            {formData.attachment && (
+              <p className="mt-sm text-label-md text-on-surface-variant">
+                Arquivo selecionado: <span className="font-medium">{formData.attachment}</span>
+              </p>
+            )}
           </div>
         </section>
 
