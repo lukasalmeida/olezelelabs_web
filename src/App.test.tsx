@@ -137,10 +137,12 @@ describe('App', () => {
     await user.type(screen.getByLabelText(/nome completo/i), 'Maria Silva')
     await user.type(screen.getByLabelText(/e-mail corporativo/i), 'maria@empresa.com')
     await user.type(screen.getByLabelText('WhatsApp*'), '11999999999')
+    await user.click(screen.getByRole('radio', { name: /desenvolvimento de sistema web/i }))
     await user.type(
       screen.getByLabelText(/descreva sua necessidade/i),
       'Preciso de uma plataforma de gestão.',
     )
+    await user.click(screen.getByRole('radio', { name: /não, é um projeto novo/i }))
     await user.click(screen.getByRole('button', { name: /solicitar orçamento/i }))
 
     expect(screen.getByRole('status')).toHaveTextContent(/recebemos sua solicitação/i)
