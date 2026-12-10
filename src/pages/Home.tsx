@@ -1,7 +1,8 @@
 import { useState, useEffect, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon'
-import { api, type Project } from '../services/api'
+import { SkillsSection } from '../components/SkillsSection'
+import { api, type Project, type Skill } from '../services/api'
 
 const services = [
   {
@@ -59,15 +60,15 @@ const differentials = [
   },
 ]
 
-const stack = [
-  { label: 'PHP', color: 'bg-blue-500' },
-  { label: 'JavaScript', color: 'bg-yellow-400' },
-  { label: 'PostgreSQL', color: 'bg-indigo-500' },
-  { label: 'CodeIgniter', color: 'bg-red-500' },
-  { label: 'HTML5 / CSS3', color: 'bg-orange-500' },
-  { label: 'APIs REST', color: 'bg-green-500' },
-  { label: 'Docker', color: 'bg-cyan-600' },
-  { label: 'Git', color: 'bg-black' },
+const DEFAULT_STACK_SKILLS: Skill[] = [
+  { id: 'default-php', name: 'PHP', category: 'Backend', icon: null, level: 5, description: '', isActive: true, createdAt: '', updatedAt: '' },
+  { id: 'default-javascript', name: 'JavaScript', category: 'Frontend', icon: null, level: 5, description: '', isActive: true, createdAt: '', updatedAt: '' },
+  { id: 'default-postgresql', name: 'PostgreSQL', category: 'Banco de Dados', icon: null, level: 5, description: '', isActive: true, createdAt: '', updatedAt: '' },
+  { id: 'default-codeigniter', name: 'CodeIgniter', category: 'Backend', icon: null, level: 4, description: '', isActive: true, createdAt: '', updatedAt: '' },
+  { id: 'default-htmlcss', name: 'HTML5 / CSS3', category: 'Frontend', icon: null, level: 5, description: '', isActive: true, createdAt: '', updatedAt: '' },
+  { id: 'default-apis-rest', name: 'APIs REST', category: 'Backend', icon: null, level: 5, description: '', isActive: true, createdAt: '', updatedAt: '' },
+  { id: 'default-docker', name: 'Docker', category: 'DevOps', icon: null, level: 4, description: '', isActive: true, createdAt: '', updatedAt: '' },
+  { id: 'default-git', name: 'Git', category: 'Ferramentas', icon: null, level: 5, description: '', isActive: true, createdAt: '', updatedAt: '' },
 ]
 
 const methodology = [
@@ -79,22 +80,40 @@ const methodology = [
 export function Home() {
   const [contactSent, setContactSent] = useState(false)
   const [featuredProjects, setFeaturedProjects] = useState<Project[]>([])
+  const [skills, setSkills] = useState<Skill[]>(DEFAULT_STACK_SKILLS)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    async function fetchProjects() {
-      try {
-        const data = await api.projects.getAll()
-        setFeaturedProjects(data.slice(0, 6))
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to fetch projects')
-      } finally {
-        setLoading(false)
+    async function fetchData() {
+      const [projectsResult, skillsResult] = await Promise.allSettled([
+        api.projects.getAll(),
+        api.skills.getAll(),
+      ])
+
+      if (projectsResult.status === 'fulfilled') {
+        setFeaturedProjects(projectsResult.value.slice(0, 6))
+      } else {
+        setError(
+          projectsResult.reason instanceof Error
+            ? projectsResult.reason.message
+            : 'Failed to fetch projects',
+        )
       }
+
+      if (
+        skillsResult.status === 'fulfilled' &&
+        skillsResult.value.length > 0
+      ) {
+        setSkills(skillsResult.value)
+      } else {
+        setSkills(DEFAULT_STACK_SKILLS)
+      }
+
+      setLoading(false)
     }
 
-    fetchProjects()
+    fetchData()
   }, [])
 
   function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
@@ -206,22 +225,7 @@ export function Home() {
           </div>
         </section>
 
-        <section id="skills" className="bg-surface-container-high px-8 py-xl lg:px-xl">
-          <div className="mx-auto max-w-container-max text-center">
-            <h2 className="mb-xl text-headline-md font-headline-md">Stack Tecnológica</h2>
-            <div className="flex flex-wrap justify-center gap-4">
-              {stack.map((tech) => (
-                <span
-                  key={tech.label}
-                  className="flex items-center gap-2 rounded-full border border-outline-variant bg-surface px-6 py-3 text-label-md font-bold transition-colors duration-300 hover:border-primary"
-                >
-                  <span className={`h-2 w-2 rounded-full ${tech.color}`} />
-                  {tech.label}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
+        <SkillsSection skills={skills} />
 
         <section id="sobre" className="px-8 py-xl lg:px-xl">
           <div className="mx-auto max-w-container-max">
@@ -554,22 +558,7 @@ export function Home() {
           </div>
         </section>
 
-        <section id="skills" className="bg-surface-container-high px-8 py-xl lg:px-xl">
-          <div className="mx-auto max-w-container-max text-center">
-            <h2 className="mb-xl text-headline-md font-headline-md">Stack Tecnológica</h2>
-            <div className="flex flex-wrap justify-center gap-4">
-              {stack.map((tech) => (
-                <span
-                  key={tech.label}
-                  className="flex items-center gap-2 rounded-full border border-outline-variant bg-surface px-6 py-3 text-label-md font-bold transition-colors duration-300 hover:border-primary"
-                >
-                  <span className={`h-2 w-2 rounded-full ${tech.color}`} />
-                  {tech.label}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
+        <SkillsSection skills={skills} />
 
         <section id="sobre" className="px-8 py-xl lg:px-xl">
           <div className="mx-auto max-w-container-max">
@@ -865,22 +854,7 @@ export function Home() {
         </div>
       </section>
 
-      <section id="skills" className="bg-surface-container-high px-8 py-xl lg:px-xl">
-        <div className="mx-auto max-w-container-max text-center">
-          <h2 className="mb-xl text-headline-md font-headline-md">Stack Tecnológica</h2>
-          <div className="flex flex-wrap justify-center gap-4">
-            {stack.map((tech) => (
-              <span
-                key={tech.label}
-                className="flex items-center gap-2 rounded-full border border-outline-variant bg-surface px-6 py-3 text-label-md font-bold transition-colors duration-300 hover:border-primary"
-              >
-                <span className={`h-2 w-2 rounded-full ${tech.color}`} />
-                {tech.label}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SkillsSection skills={skills} />
 
       <section id="sobre" className="px-8 py-xl lg:px-xl">
         <div className="mx-auto max-w-container-max">
