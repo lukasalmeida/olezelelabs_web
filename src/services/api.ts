@@ -80,6 +80,18 @@ export interface QuoteData {
   attachment?: string;
 }
 
+export interface Skill {
+  id: string;
+  name: string;
+  category: string;
+  icon: string | null;
+  level: number;
+  description: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface QuoteResponse {
   message: string;
   quote: {
@@ -92,6 +104,14 @@ export const api = {
   projects: {
     getAll: () => fetchApi<Project[]>("/projects"),
     getBySlug: (slug: string) => fetchApi<Project>(`/projects/${slug}`),
+  },
+  skills: {
+    getAll: (category?: string) => {
+      const endpoint = category
+        ? `/skills?category=${encodeURIComponent(category)}`
+        : "/skills";
+      return fetchApi<Skill[]>(endpoint);
+    },
   },
   quotes: {
     create: (data: QuoteData) => fetchApi<QuoteResponse>("/quotes", {
