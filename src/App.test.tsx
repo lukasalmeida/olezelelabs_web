@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import App from './App'
+import { api } from './services/api'
 
 // Mock the API service before importing App
 vi.mock('./services/api', () => ({
@@ -54,6 +55,32 @@ vi.mock('./services/api', () => ({
           updatedAt: '2024-01-01T00:00:00.000Z',
         })
       ),
+    },
+    skills: {
+      getAll: vi.fn().mockResolvedValue([
+        {
+          id: '1',
+          name: 'PHP',
+          category: 'Backend',
+          icon: null,
+          level: 5,
+          description: 'Server-side development',
+          isActive: true,
+          createdAt: '2024-01-01T00:00:00.000Z',
+          updatedAt: '2024-01-01T00:00:00.000Z',
+        },
+        {
+          id: '2',
+          name: 'JavaScript',
+          category: 'Frontend',
+          icon: null,
+          level: 5,
+          description: 'Client-side interactivity',
+          isActive: true,
+          createdAt: '2024-01-01T00:00:00.000Z',
+          updatedAt: '2024-01-01T00:00:00.000Z',
+        },
+      ]),
     },
     quotes: {
       create: vi.fn().mockResolvedValue({
@@ -123,5 +150,39 @@ describe('App', () => {
     renderAt('/rota-inexistente')
 
     expect(screen.getByRole('heading', { name: /página não encontrada/i })).toBeInTheDocument()
+  })
+
+  it('renders skills from the API in the Stack Tecnológica section', () => {
+    renderAt('/')
+
+    expect(screen.getByText('PHP')).toBeInTheDocument()
+    expect(screen.getByText('JavaScript')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /stack tecnológica/i })).toBeInTheDocument()
+  })
+
+  it('displays the default stack when the skills API returns empty', () => {
+    vi.mocked(api.skills.getAll).mockResolvedValueOnce([])
+
+    renderAt('/')
+
+    expect(screen.getByText('PHP')).toBeInTheDocument()
+    expect(screen.getByText('JavaScript')).toBeInTheDocument()
+    expect(screen.getByText('PostgreSQL')).toBeInTheDocument()
+    expect(screen.getByText('CodeIgniter')).toBeInTheDocument()
+    expect(screen.getByText('HTML5 / CSS3')).toBeInTheDocument()
+    expect(screen.getByText('APIs REST')).toBeInTheDocument()
+    expect(screen.getByText('Docker')).toBeInTheDocument()
+    expect(screen.getByText('Git')).toBeInTheDocument()
+  })
+
+  it('displays the default stack when the skills API fails', () => {
+    vi.mocked(api.skills.getAll).mockRejectedValueOnce(new Error('Skills API error'))
+
+    renderAt('/')
+
+    expect(screen.getByText('PHP')).toBeInTheDocument()
+    expect(screen.getByText('JavaScript')).toBeInTheDocument()
+    expect(screen.getByText('PostgreSQL')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /stack tecnológica/i })).toBeInTheDocument()
   })
 })

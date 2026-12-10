@@ -31,6 +31,31 @@ const mockProjects = [
   },
 ]
 
+const mockSkills = [
+  {
+    id: '1',
+    name: 'PHP',
+    category: 'Backend',
+    icon: null,
+    level: 5,
+    description: 'Server-side development',
+    isActive: true,
+    createdAt: '2024-01-01T00:00:00.000Z',
+    updatedAt: '2024-01-01T00:00:00.000Z',
+  },
+  {
+    id: '2',
+    name: 'JavaScript',
+    category: 'Frontend',
+    icon: null,
+    level: 5,
+    description: 'Client-side interactivity',
+    isActive: true,
+    createdAt: '2024-01-01T00:00:00.000Z',
+    updatedAt: '2024-01-01T00:00:00.000Z',
+  },
+]
+
 // Mock the API service at the path used by pages (../services/api from src/pages/)
 // Since setup.ts is in src/test/, the path from pages perspective is ../services/api
 // But we need to mock it at the actual module location
@@ -41,6 +66,9 @@ vi.mock('./services/api', () => ({
       getBySlug: vi.fn().mockImplementation((slug: string) => 
         Promise.resolve(mockProjects.find(p => p.slug === slug) || mockProjects[0])
       ),
+    },
+    skills: {
+      getAll: vi.fn().mockResolvedValue(mockSkills),
     },
     quotes: {
       create: vi.fn().mockResolvedValue({
@@ -59,6 +87,9 @@ vi.mock('../services/api', () => ({
       getBySlug: vi.fn().mockImplementation((slug: string) => 
         Promise.resolve(mockProjects.find(p => p.slug === slug) || mockProjects[0])
       ),
+    },
+    skills: {
+      getAll: vi.fn().mockResolvedValue(mockSkills),
     },
     quotes: {
       create: vi.fn().mockResolvedValue({
