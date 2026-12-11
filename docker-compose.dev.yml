@@ -1,18 +1,28 @@
-# docker-compose.dev.yml - Frontend development (Vite)
-# Hot reload, connects to local API on host machine
+# docker-compose.dev.yml - Public Web Development (Vite)
+# Hot reload, connects to API on shared network
+# Uso: docker compose -f docker-compose.dev.yml up --build -d
+# Para stack completa, use ./docker.sh na raiz do projeto
 
 services:
   web:
     build:
       context: .
       dockerfile: Dockerfile.dev
+    container_name: olezelelabs-web
     ports:
       - "5173:5173"
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - DOCKER=true
     volumes:
       - .:/app
       - /app/node_modules
-    environment:
-      - VITE_API_URL=http://host.docker.internal:3000/api/v1
-      - CHOKIDAR_USEPOLLING=true
     command: npm run dev -- --host 0.0.0.0
+    networks:
+      - olezelelabs-network
     restart: unless-stopped
+
+networks:
+  olezelelabs-network:
+    external: true
+    name: olezelelabs-network
